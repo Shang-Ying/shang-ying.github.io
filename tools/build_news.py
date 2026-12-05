@@ -2,7 +2,7 @@
 """Rebuild the News timeline in news/index.html from news/news.yaml.
 
 Usage (from the repo root):
-    python3 tools/build_news.py            # rewrite news/index.html, home/index.html, web fonts
+    python3 tools/build_news.py            # rewrite news/index.html, home/index.html, sitemap.xml, web fonts
     python3 tools/build_news.py --check    # exit 1 if any of them is out of date
 
 Only two regions of news/index.html are regenerated: the year-jump links
@@ -260,6 +260,33 @@ IMG = ROOT / "news" / "img"
 WEBP_Q = 80
 
 
+SITE = "https://shang-ying.github.io"
+SITEMAP = ROOT / "sitemap.xml"
+SITEMAP_PAGES = ["home", "news", "members", "cv", "life"]
+HOME_PHOTO = "home/img/shang-ying-chen.webp"
+
+
+def build_sitemap(items):
+    """sitemap.xml with every page, plus an image sitemap for HOME's portrait and every NEWS photo.
+    NEWS photos are folded (fetched only when "照片" is opened), so Google finds them through this list."""
+    def img(path):
+        return f"<image:image><image:loc>{html.escape(f'{SITE}/{path}')}</image:loc></image:image>"
+    news_imgs = []
+    for it in items:
+        for p in it.get("photos") or []:
+            path = "news/img/" + large(p.get("full") or p["s"])
+            if path not in news_imgs:
+                news_imgs.append(path)
+    urls = []
+    for page in SITEMAP_PAGES:
+        imgs = {"home": [HOME_PHOTO], "news": news_imgs}.get(page, [])
+        urls.append(f"<url><loc>{SITE}/{page}/</loc>" + "".join(img(i) for i in imgs) + "</url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+            + "\n".join(urls) + "\n</urlset>\n")
+
+
 def large(name):
     """The full-size WebP served in place of the source JPEG/PNG (made by ensure_webp)."""
     return re.sub(r"\.\w+$", "_l.webp", name)
@@ -314,10 +341,11 @@ def main():
     for m in missing:
         print(f"{m}: missing")
     pages = [(PAGE, build(PAGE.read_text(encoding="utf-8"), items)),
-             (HOME, build_home(HOME.read_text(encoding="utf-8"), items))]
+             (HOME, build_home(HOME.read_text(encoding="utf-8"), items)),
+             (SITEMAP, build_sitemap(items))]
     stale = list(missing)
     for path, new in pages:
-        old = path.read_text(encoding="utf-8")
+        old = path.read_text(encoding="utf-8") if path.exists() else ""
         rel = path.relative_to(ROOT).as_posix()
         if new == old:
             print(f"{rel}: up to date" if check else f"{rel}: no change")

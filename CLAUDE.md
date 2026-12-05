@@ -1,9 +1,8 @@
 # CLAUDE.md — 陳尚潁個人／研究室網站
 
-這個 repo 同時放兩樣東西：
+這個 repo 是**個人與研究室網站的嵌入頁面**：以 HTML 寫成，由 GitHub Pages 託管（repo `Shang-Ying/shang-ying.github.io`），再嵌入 Google Sites 主站 https://sites.google.com/view/synatsu/home。
 
-1. **個人與研究室網站的嵌入頁面**：以 HTML 寫成，由 GitHub Pages 託管，再嵌入 Google Sites 主站 https://sites.google.com/view/synatsu/home。
-2. **115-1 資源工程概論的網頁版簡報**：根目錄的 `index.html`。
+115-1 資源工程概論的網頁版簡報**不在這裡**：它留在原本的 repo `Shang-Ying/subsurface-simulation-intro`（本機 `C:\Users\User\Desktop\subsurface-simulation-intro`），網址 `https://shang-ying.github.io/subsurface-simulation-intro/` 不變，Google Sites 的 RESEARCH 頁嵌的是它。根目錄的 `index.html` 只是轉址到 Google Sites 首頁的小頁面。
 
 請用繁體中文和使用者溝通。
 
@@ -15,17 +14,18 @@
 | `news/` | 最新消息時間軸（**由資料檔產生，見下方**） | NEWS |
 | `members/` | 研究室成員（學生卡片） | MEMBERS |
 | `cv/` | 履歷 | CV |
-| `index.html` | 115-1 資源工程概論簡報（網頁版） | RESEARCH |
-| `explore/`、`fonts/` | 先前的設計方案和字型挑選草稿 | 不嵌入 |
+| `life/` | LIFE 照片輪播 | LIFE |
+| `index.html` | 轉址到 Google Sites 首頁 | 不嵌入 |
+| `explore/`、`fonts/` | 先前的設計方案和字型挑選草稿（robots.txt 擋掉，不給搜尋引擎） | 不嵌入 |
 
 LIFE 頁的照片輪播在 `life/`（資料檔 `life/photos.yaml`，見下方〈LIFE 照片〉）；頁面上方的社群圖示是 Google Sites 原生內容。HOME、CV 的學術連結按鈕用各網站官方 logo，檔案在 `home/img/lk/`（CV 也引用這裡）。
 
-公開網址：`https://shang-ying.github.io/subsurface-simulation-intro/<資料夾>/`
+公開網址：`https://shang-ying.github.io/<資料夾>/`
 
 ## 發布規則（重要）
 
-- **`main` 和 `gh-pages` 兩個分支必須保持一致。** 推送時兩個都要推：
-  `git push origin main && git push origin main:gh-pages`
+- GitHub Pages 直接從 `main` 發布，只要推 `main`：`git push origin main`。
+- 舊 repo 的遠端叫 `legacy`（`subsurface-simulation-intro`）。在 Google Sites 的嵌入網址全部換成新網址之前，舊網址的頁面還留著；換好之後再清掉舊 repo 裡的網站資料夾（要在簡報那個資料夾操作，並先問使用者）。
 - 推上去等於網站立刻上線。**推送前先給使用者看改了什麼，等他同意再推。** 在本機改檔和 commit 不需要先問。
 - commit 訊息用「頁面: 改了什麼」的格式，例如 `News: …`、`Home: …`、`Members: …`。
 
@@ -38,7 +38,7 @@ python3 tools/build_news.py          # 重新產生 NEWS 時間軸、HOME 最新
 python3 tools/build_news.py --check  # 檢查以上三者是否都和 yaml／頁面內容一致
 ```
 
-- 這個指令會一次更新三件事：NEWS 時間軸、HOME 的「最新消息」（取 yaml 最新三則，桌機版和手機版兩處都會更新），以及各頁的精簡字型（見下方〈字型〉）。
+- 這個指令會一次更新四件事：NEWS 時間軸、HOME 的「最新消息」（取 yaml 最新三則，桌機版和手機版兩處都會更新）、根目錄的 `sitemap.xml`（見下方〈搜尋引擎〉），以及各頁的精簡字型（見下方〈字型〉）。
 - 需要的 Python 套件：`pip install pyyaml fonttools brotli pillow`。
 
 - 新的消息放在 yaml 最上面。各欄位的說明寫在 `tools/build_news.py` 開頭。
@@ -67,6 +67,15 @@ python3 tools/build_life.py --check
 - `add` 會轉正方向、去除 EXIF／GPS，存成 `life/img/NN.webp`（長邊 1600 px）和 `NN_t.webp`（160 px 方形縮圖），並寫進 `photos.yaml`。
 - `photos.yaml` 由上到下就是播放順序；刪掉一筆就不會再顯示（圖檔可以一起刪）。
 - 頁面只會先載入目前這張和前後兩張，縮圖列捲到才載入。
+
+## 搜尋引擎（Google 與 Google 圖片）
+
+- `sitemap.xml` 由 `build_news.py` 產生，不要手改：列出五個頁面，加上 HOME 的個人照和 NEWS 所有照片（`_l.webp`）。NEWS 照片預設收起、點「照片」才載入，Google 看不到，所以靠 sitemap 告訴它。MEMBERS 是學生照片，刻意不列。
+- `robots.txt` 指向 sitemap，並擋掉 `explore/`、`fonts/`、`tools/`。
+- 各頁 `<head>` 有 canonical 和 og: 標籤（手寫的，網址改了要一起改）。HOME 另有 Person 結構化資料（JSON-LD，含照片、職稱、Scholar／ORCID 等連結）。
+- HOME 個人照檔名是 `home/img/shang-ying-chen.webp`，alt 寫姓名和職稱；換照片時沿用這個檔名。
+- 各頁 `<body>` 開頭有「前往完整網站 ↗」連結（`#fullsite`），只有直接打開 GitHub 頁面時才顯示（例如從搜尋結果點進來），在 Google Sites 裡永遠隱藏。手機版在頁面最上方，HOME 桌機版固定在右上角。
+- Google Search Console 由使用者自己操作（網址前置字元屬性 `https://shang-ying.github.io/`）。
 
 ## 字型
 

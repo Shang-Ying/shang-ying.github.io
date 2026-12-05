@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /explore/
+Disallow: /fonts/
+Disallow: /tools/
+
+Sitemap: https://shang-ying.github.io/sitemap.xml
