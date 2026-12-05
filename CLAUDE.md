@@ -75,7 +75,7 @@ python3 tools/build_life.py --check
 - 各頁 `<head>` 有 canonical 和 og: 標籤（手寫的，網址改了要一起改）。HOME 另有 Person 結構化資料（JSON-LD，含照片、職稱、Scholar／ORCID 等連結）。
 - HOME 個人照檔名是 `home/img/shang-ying-chen.webp`，alt 寫姓名和職稱；換照片時沿用這個檔名。
 - 各頁 `<body>` 開頭有「前往完整網站 ↗」連結（`#fullsite`），只有直接打開 GitHub 頁面時才顯示（例如從搜尋結果點進來），在 Google Sites 裡永遠隱藏。手機版在頁面最上方，HOME 桌機版固定在右上角。
-- Google Search Console 由使用者自己操作（網址前置字元屬性 `https://shang-ying.github.io/`）。
+- Google Search Console 已設定（網址前置字元資源 `https://shang-ying.github.io/`，sitemap 已提交）。根目錄的 `googlec9f2820e0e6452b4.html` 是擁有權驗證檔，**不要刪**。
 
 ## 字型
 
