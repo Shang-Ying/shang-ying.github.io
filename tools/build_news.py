@@ -216,14 +216,34 @@ def render(items):
     return main, yj
 
 
+def render_ld(items):
+    """JSON-LD ImageObjects for the photos that have an alt (the named ones), so the page describes them
+    whatever the visible order; the same _l.webp files the image sitemap lists."""
+    graph = []
+    for it in items:
+        for p in it.get("photos") or []:
+            if not p.get("a"):
+                continue
+            src = "news/img/" + large(p.get("full") or p["s"])
+            graph.append({"@type": "ImageObject", "contentUrl": f"{SITE}/{src}", "url": f"{SITE}/{src}",
+                          "width": int(p["w"]), "height": int(p["h"]), "name": str(p["a"]),
+                          "description": plain(p.get("c", "")),
+                          "creator": {"@type": "Person", "name": "陳尚潁", "alternateName": "Shang-Ying Chen"}})
+    ld = {"@context": "https://schema.org", "@graph": graph}
+    js = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script id="photo-ld" type="application/ld+json">{js}</script>'
+
+
 def build(page_html, items):
     main, yj = render(items)
     page_html, n1 = re.subn(r'<main class="news sheet" id="main">.*?</main>', lambda _: main,
                             page_html, count=1, flags=re.S)
     page_html, n2 = re.subn(r'<div class="yj" aria-label="年份">.*?</div>', lambda _: yj,
                             page_html, count=1, flags=re.S)
-    if n1 != 1 or n2 != 1:
-        raise SystemExit("could not find the <main> or year-jump block in news/index.html")
+    page_html, n3 = re.subn(r'<script id="photo-ld" type="application/ld\+json">.*?</script>',
+                            lambda _: render_ld(items), page_html, count=1, flags=re.S)
+    if n1 != 1 or n2 != 1 or n3 != 1:
+        raise SystemExit("could not find the <main>, year-jump or photo-ld block in news/index.html")
     return page_html
 
 

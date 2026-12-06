@@ -86,6 +86,25 @@ def render(items):
     return f'<script id="photos" type="application/json">{js}</script>'
 
 
+def render_ld(items):
+    """JSON-LD ImageObjects for the photos that have an alt (the named favourites), so the page itself
+    describes them, whatever order the carousel plays in."""
+    from PIL import Image
+    graph = []
+    for it in items:
+        if not it.get("alt"):
+            continue
+        with Image.open(IMG / it["file"]) as im:
+            w, h = im.size
+        url = f"https://shang-ying.github.io/life/img/{it['file']}"
+        graph.append({"@type": "ImageObject", "contentUrl": url, "url": url, "width": w, "height": h,
+                      "name": str(it["alt"]), "description": str(it.get("caption") or ""),
+                      "creator": {"@type": "Person", "name": "陳尚潁", "alternateName": "Shang-Ying Chen"}})
+    ld = {"@context": "https://schema.org", "@graph": graph}
+    js = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script id="photo-ld" type="application/ld+json">{js}</script>'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", nargs="?", choices=["add"])
@@ -113,8 +132,10 @@ def main():
     page = PAGE.read_text(encoding="utf-8")
     new, n = re.subn(r'<script id="photos" type="application/json">.*?</script>', lambda _: render(items),
                      page, count=1, flags=re.S)
-    if n != 1:
-        raise SystemExit('could not find <script id="photos"> in life/index.html')
+    new, n2 = re.subn(r'<script id="photo-ld" type="application/ld\+json">.*?</script>',
+                      lambda _: render_ld(items), new, count=1, flags=re.S)
+    if n != 1 or n2 != 1:
+        raise SystemExit('could not find <script id="photos"> or <script id="photo-ld"> in life/index.html')
     if new == page:
         print("life/index.html: up to date" if a.check else "life/index.html: no change")
     elif a.check:
