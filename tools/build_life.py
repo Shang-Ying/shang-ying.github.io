@@ -12,6 +12,8 @@ Usage (from the repo root):
 photos.yaml is a list in playing order:
   - file: 01.webp
     caption: 'Stanford Doerr School of Sustainability'
+    alt: '陳尚潁 Shang-Ying Chen …'   # optional: image alt text (default: the caption). Photos with an
+                                      #   alt are also listed in sitemap.xml, so Google Images can find them
 
 Only the <script id="photos" type="application/json"> block of life/index.html is
 regenerated; the page's CSS and JS are written by hand in that file.
@@ -38,7 +40,10 @@ def load():
 
 def save(items):
     head = [l for l in DATA.read_text(encoding="utf-8-sig").splitlines() if l.startswith("#")]
-    body = "".join(f"- file: {it['file']}\n  caption: {yaml.safe_dump(it.get('caption', ''), allow_unicode=True).strip().removesuffix('...').strip()}\n"
+    def q(v):
+        return yaml.safe_dump(v, allow_unicode=True, width=1000).strip().removesuffix('...').strip()
+    body = "".join(f"- file: {it['file']}\n  caption: {q(it.get('caption', ''))}\n"
+                   + (f"  alt: {q(it['alt'])}\n" if it.get("alt") else "")
                    for it in items)
     DATA.write_text("\n".join(head) + "\n\n" + body, encoding="utf-8")
 
@@ -76,7 +81,7 @@ def render(items):
         with Image.open(IMG / it["file"]) as im:
             w, h = im.size
         data.append({"s": "img/" + it["file"], "t": "img/" + thumb_of(it["file"]), "w": w, "h": h,
-                     "c": str(it.get("caption") or "")})
+                     "c": str(it.get("caption") or "")} | ({"a": str(it["alt"])} if it.get("alt") else {}))
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f'<script id="photos" type="application/json">{js}</script>'
 

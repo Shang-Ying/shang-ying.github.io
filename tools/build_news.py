@@ -266,9 +266,16 @@ SITEMAP_PAGES = ["home", "news", "members", "cv", "life"]
 HOME_PHOTO = "home/img/shang-ying-chen.webp"
 
 
+def life_imgs():
+    """LIFE photos that have an `alt` in life/photos.yaml (the ones meant to be found in Google Images)."""
+    data = yaml.safe_load((ROOT / "life" / "photos.yaml").read_text(encoding="utf-8-sig")) or []
+    return ["life/img/" + it["file"] for it in data if it.get("alt")]
+
+
 def build_sitemap(items):
-    """sitemap.xml with every page, plus an image sitemap for HOME's portrait and every NEWS photo.
-    NEWS photos are folded (fetched only when "照片" is opened), so Google finds them through this list."""
+    """sitemap.xml with every page, plus an image sitemap for HOME's portrait, every NEWS photo and the
+    LIFE photos that have an alt. NEWS photos are folded (fetched only when "照片" is opened) and LIFE
+    loads its photos by script, so Google finds them through this list."""
     def img(path):
         return f"<image:image><image:loc>{html.escape(f'{SITE}/{path}')}</image:loc></image:image>"
     news_imgs = []
@@ -279,7 +286,7 @@ def build_sitemap(items):
                 news_imgs.append(path)
     urls = []
     for page in SITEMAP_PAGES:
-        imgs = {"home": [HOME_PHOTO], "news": news_imgs}.get(page, [])
+        imgs = {"home": [HOME_PHOTO], "news": news_imgs, "life": life_imgs()}.get(page, [])
         urls.append(f"<url><loc>{SITE}/{page}/</loc>" + "".join(img(i) for i in imgs) + "</url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

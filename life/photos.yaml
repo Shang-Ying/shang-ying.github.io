@@ -1,4 +1,4 @@
-﻿# LIFE 照片輪播 — 資料檔（由上到下就是播放順序）
+# LIFE 照片輪播 — 資料檔（由上到下就是播放順序）
 # 新增照片：python3 tools/build_life.py add <照片檔> --caption "說明" [--first]
 # 改順序或說明後執行：python3 tools/build_life.py
 
@@ -12,6 +12,7 @@
   caption: 'Half Moon Bay, California'
 - file: 05.webp
   caption: 'Cable Car, San Francisco'
+  alt: '陳尚潁 Shang-Ying Chen 搭乘舊金山叮噹車（Cable Car, San Francisco）'
 - file: 06.webp
   caption: 'Dallas Symphony Orchestra, Texas'
 - file: 07.webp
@@ -34,6 +35,7 @@
   caption: 'Department of Resources Engineering, NCKU, Tainan'
 - file: 16.webp
   caption: 'NCKU Orchestra'
+  alt: '陳尚潁 Shang-Ying Chen 與成功大學管弦樂團（NCKU Orchestra）團員合影'
 - file: 17.webp
   caption: 'Tsengwen Reservoir Desilting Tunnel, Nansi'
 - file: 18.webp
