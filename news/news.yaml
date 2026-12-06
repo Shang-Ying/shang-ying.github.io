@@ -199,10 +199,6 @@
     w: 1350
     h: 1800
     c: 溪谷|泛舟
-  - s: 2025-10_gsk_7.jpg
-    w: 1350
-    h: 1800
-    c: 濟州|散策
   - s: 2025-10_gsk_8.jpg
     w: 1800
     h: 1350
@@ -480,6 +476,7 @@
     w: 1800
     h: 1350
     c: 幌延|研修|合影
+    a: 陳尚潁 Shang-Ying Chen 參加北海道大學 Advanced Nuclear Waste Management 暑期研修，於 JAEA 幌延地下研究中心合影
   - s: 2023-07_hokudai_2.jpg
     w: 1800
     h: 1350
