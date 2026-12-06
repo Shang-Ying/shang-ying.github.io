@@ -74,7 +74,7 @@ python3 tools/build_life.py --check
 - `robots.txt` 指向 sitemap，並擋掉 `explore/`、`fonts/`、`tools/`。
 - 各頁 `<head>` 有 canonical 和 og: 標籤（手寫的，網址改了要一起改）。HOME 另有 Person 結構化資料（JSON-LD，含照片、職稱、Scholar／ORCID 等連結）。
 - HOME 個人照檔名是 `home/img/shang-ying-chen.webp`，alt 寫姓名和職稱；換照片時沿用這個檔名。
-- 各頁 `<body>` 開頭有「前往完整網站 ↗」連結（`#fullsite`），只有直接打開 GitHub 頁面時才顯示（例如從搜尋結果點進來），在 Google Sites 裡永遠隱藏。手機版在頁面最上方，HOME 桌機版固定在右上角。
+- 各頁 `<body>` 開頭有深藍色橫幅「陳尚潁 Shang-Ying Chen｜地下資源與智慧計算研究室　前往完整網站 ↗」（`#fullsite`），只有直接打開 GitHub 頁面時才顯示（例如從搜尋結果點進來），在 Google Sites 裡永遠隱藏。HOME 寬版的 `fit()` 會把畫布往下移橫幅的高度。使用者決定不做自動轉址（會讓 GitHub 頁面和照片從 Google 搜尋消失）。
 - Google Search Console 已設定（網址前置字元資源 `https://shang-ying.github.io/`，sitemap 已提交）。根目錄的 `googlec9f2820e0e6452b4.html` 是擁有權驗證檔，**不要刪**。
 
 ## 字型
