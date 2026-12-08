@@ -71,7 +71,7 @@ python3 tools/build_life.py --check
 
 ## 搜尋引擎（Google 與 Google 圖片）
 
-- `sitemap.xml` 由 `build_news.py` 產生，不要手改：列出五個頁面，加上 HOME 的個人照、NEWS 所有照片（`_l.webp`），以及 LIFE 有寫 `alt` 的照片。NEWS 照片預設收起、點「照片」才載入，Google 看不到，所以靠 sitemap 告訴它。MEMBERS 是學生照片，刻意不列。
+- `sitemap.xml` 由 `build_news.py` 產生，不要手改：列出五個頁面和簡報 `research-intro/`（在另一個 repo，但同一個網域），加上 HOME 的個人照、NEWS 所有照片（`_l.webp`），以及 LIFE 有寫 `alt` 的照片。NEWS 照片預設收起、點「照片」才載入，Google 看不到，所以靠 sitemap 告訴它。MEMBERS 是學生照片，刻意不列。
 - `robots.txt` 指向 sitemap，並擋掉 `explore/`、`fonts/`、`tools/`。
 - 各頁 `<head>` 有 canonical 和 og: 標籤（手寫的，網址改了要一起改）。HOME 另有 Person 結構化資料（JSON-LD，含照片、職稱、Scholar／ORCID 等連結）。
 - HOME 個人照檔名是 `home/img/shang-ying-chen.webp`，alt 寫姓名和職稱；換照片時沿用這個檔名。

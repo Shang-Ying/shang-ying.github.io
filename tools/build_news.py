@@ -282,7 +282,9 @@ WEBP_Q = 80
 
 SITE = "https://shang-ying.github.io"
 SITEMAP = ROOT / "sitemap.xml"
-SITEMAP_PAGES = ["home", "news", "members", "cv", "life"]
+# research-intro is the course slides, served from its own repo (Shang-Ying/research-intro) on the same
+# host, so this root sitemap may list it too
+SITEMAP_PAGES = ["home", "news", "members", "cv", "life", "research-intro"]
 HOME_PHOTO = "home/img/shang-ying-chen.webp"
 
 
