@@ -2,7 +2,7 @@
 
 這個 repo 是**個人與研究室網站的嵌入頁面**：以 HTML 寫成，由 GitHub Pages 託管（repo `Shang-Ying/shang-ying.github.io`），再嵌入 Google Sites 主站 https://sites.google.com/view/synatsu/home。
 
-115-1 資源工程概論的網頁版簡報**不在這裡**：它留在原本的 repo `Shang-Ying/subsurface-simulation-intro`（本機 `C:\Users\User\Desktop\subsurface-simulation-intro`），網址 `https://shang-ying.github.io/subsurface-simulation-intro/` 不變，Google Sites 的 RESEARCH 頁嵌的是它。根目錄的 `index.html` 只是轉址到 Google Sites 首頁的小頁面。
+115-1 資源工程概論的網頁版簡報**不在這裡**：它留在原本的 repo `Shang-Ying/research-intro`（本機 `C:\Users\User\Desktop\research-intro`），網址 `https://shang-ying.github.io/research-intro/`（2026-12 由 `subsurface-simulation-intro` 改名，舊網址不再使用），Google Sites 的 RESEARCH 頁嵌的是它。根目錄的 `index.html` 只是轉址到 Google Sites 首頁的小頁面。
 
 請用繁體中文和使用者溝通。
 
@@ -25,7 +25,7 @@ LIFE 頁的照片輪播在 `life/`（資料檔 `life/photos.yaml`，見下方〈
 ## 發布規則（重要）
 
 - GitHub Pages 直接從 `main` 發布，只要推 `main`：`git push origin main`。
-- 舊 repo 的遠端叫 `legacy`（`subsurface-simulation-intro`）。在 Google Sites 的嵌入網址全部換成新網址之前，舊網址的頁面還留著；換好之後再清掉舊 repo 裡的網站資料夾（要在簡報那個資料夾操作，並先問使用者）。
+- 舊 repo 的遠端叫 `legacy`（`research-intro`）。在 Google Sites 的嵌入網址全部換成新網址之前，舊網址的頁面還留著；換好之後再清掉舊 repo 裡的網站資料夾（要在簡報那個資料夾操作，並先問使用者）。
 - 推上去等於網站立刻上線。**推送前先給使用者看改了什麼，等他同意再推。** 在本機改檔和 commit 不需要先問。
 - commit 訊息用「頁面: 改了什麼」的格式，例如 `News: …`、`Home: …`、`Members: …`。
 

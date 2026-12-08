@@ -4,4 +4,4 @@
 
 最新消息請改 `news/news.yaml` 後執行 `python3 tools/build_news.py`。維護說明見 `CLAUDE.md`。
 
-115-1 資源工程概論的網頁版簡報在另一個 repo：https://shang-ying.github.io/subsurface-simulation-intro/
+115-1 資源工程概論的網頁版簡報在另一個 repo：https://shang-ying.github.io/research-intro/
