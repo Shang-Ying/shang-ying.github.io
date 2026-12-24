@@ -4,6 +4,14 @@
 
 - ym: 2026-12
   cat: project
+  title: UAAT–伊利諾大學系統|國際|合作|計畫|核定|通過
+  link: https://uaat.ntu.edu.tw/News_Content_n_187288_s_268496.html
+  body:
+  - kv_t: [計畫名稱：, Developing a Cross-Aquifer Foundation Model for Subsurface Sustainability and Hazard Resilience]
+  - kv: [團隊：, 臺大 余化龍|教授（主持）、成大 徐國錦|教授、陳尚潁、UIUC Alexandre Tartakovsky 教授]
+
+- ym: 2026-12
+  cat: project
   title: 國科會|計畫|提案|核定|通過
   body:
   - kv_t: [計畫名稱：, 結合|高效|機率分佈法|與|物理資訊|神經網路|之|暫態|地下|流動|非高斯|序列|資料同化]
